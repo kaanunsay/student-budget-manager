@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Budget Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER + NAVIGATION ===================== -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon">💰</span>
+      <div>
+        <h1>Student Budget Manager</h1>
+        <p>CTIS 255 · Term Project</p>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#dashboard" data-view="dashboard"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+      <a href="#transactions" data-view="transactions"><span class="nav-icon">💳</span><span>Transactions</span></a>
+      <a href="#budget" data-view="budget"><span class="nav-icon">🎯</span><span>Budget</span></a>
+      <a href="#reports" data-view="reports"><span class="nav-icon">📈</span><span>Annual Report</span></a>
+      <a href="#data" data-view="data"><span class="nav-icon">💾</span><span>Data</span></a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ===================== 1) DASHBOARD ===================== -->
+    <section id="view-dashboard" class="view" data-view="dashboard">
+      <div class="view-header">
+        <h2>Dashboard</h2>
+        <div class="month-picker">
+          <button type="button" class="btn btn-icon" data-step="-1" aria-label="Previous month">‹</button>
+          <select aria-label="Select month"></select>
+          <button type="button" class="btn btn-icon" data-step="1" aria-label="Next month">›</button>
+        </div>
+      </div>
+
+      <!-- total income / expenses / net balance cards are created by dashboard.js -->
+      <div id="dashSummary" class="stat-grid"></div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <h3>Monthly budget</h3>
+            <a class="link" href="#budget">Manage budget</a>
+          </div>
+          <div id="dashBudget"></div>
+        </article>
+        <article class="card">
+          <h3>Last 6 months</h3>
+          <div id="dashTrend"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <h3>Expenses by category</h3>
+        <div id="dashCategories"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3>Recent transactions</h3>
+          <a class="link" href="#transactions">View all</a>
+        </div>
+        <div id="dashRecent"></div>
+      </article>
+    </section>
+
+    <!-- ===================== 2) TRANSACTIONS ===================== -->
+    <section id="view-transactions" class="view" data-view="transactions">
+      <div class="view-header">
+        <h2>Transactions</h2>
+        <button type="button" id="addTxBtn" class="btn btn-primary">+ Add transaction</button>
+      </div>
+
+      <!-- filters, search and sorting -->
+      <div class="card toolbar">
+        <label class="field grow">
+          <span>Search description</span>
+          <input type="search" id="filterSearch" placeholder="e.g. grocery, rent, scholarship">
+        </label>
+        <label class="field">
+          <span>Type</span>
+          <select id="filterType">
+            <option value="all">All types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Category</span>
+          <select id="filterCategory"></select>
+        </label>
+        <label class="field">
+          <span>Month</span>
+          <select id="filterMonth"></select>
+        </label>
+        <label class="field">
+          <span>Sort by</span>
+          <select id="sortSelect">
+            <option value="date-desc">Date: newest first</option>
+            <option value="date-asc">Date: oldest first</option>
+            <option value="amount-desc">Amount: high to low</option>
+            <option value="amount-asc">Amount: low to high</option>
+          </select>
+        </label>
+        <button type="button" id="resetFiltersBtn" class="btn">Clear filters</button>
+      </div>
+
+      <div class="card table-card">
+        <p id="txSummary" class="result-summary"></p>
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th><button type="button" class="th-sort" data-sort="date">Date</button></th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th class="num"><button type="button" class="th-sort" data-sort="amount">Amount</button></th>
+              <th class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="txBody"></tbody>
+        </table>
+        <p id="txEmpty" class="empty hidden">No transactions match your filters.</p>
+        <div class="center">
+          <button type="button" id="txMoreBtn" class="btn hidden">Show more</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3) BUDGET ===================== -->
+    <section id="view-budget" class="view" data-view="budget">
+      <div class="view-header">
+        <h2>Monthly Budget</h2>
+        <div class="month-picker">
+          <button type="button" class="btn btn-icon" data-step="-1" aria-label="Previous month">‹</button>
+          <select aria-label="Select month"></select>
+          <button type="button" class="btn btn-icon" data-step="1" aria-label="Next month">›</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3 id="budgetTitle">Spending limit</h3>
+          <form id="budgetForm" class="inline-form" novalidate>
+            <div class="field grow">
+              <label for="budgetLimit">Limit for this month (₺)</label>
+              <input type="number" id="budgetLimit" name="limit" step="0.01" min="0" inputmode="decimal" placeholder="e.g. 12000">
+              <p class="field-error" id="budgetError"></p>
+            </div>
+            <button type="submit" class="btn btn-primary">Save limit</button>
+            <button type="button" id="removeBudgetBtn" class="btn">Remove</button>
+          </form>
+        </article>
+        <article class="card">
+          <h3>Budget usage</h3>
+          <div id="budgetStatus"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <h3 id="budgetYearTitle">Budget overview</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th class="num">Limit</th>
+                <th class="num">Spent</th>
+                <th class="num">Remaining</th>
+                <th>Usage</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="budgetYearBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== 4) ANNUAL REPORT ===================== -->
+    <section id="view-reports" class="view" data-view="reports">
+      <div class="view-header">
+        <h2>Annual Report</h2>
+        <label class="year-picker">
+          <span>Year</span>
+          <select id="reportYear"></select>
+        </label>
+      </div>
+
+      <div id="reportSummary" class="stat-grid stat-grid-5"></div>
+
+      <article class="card">
+        <h3>Monthly income vs. expenses</h3>
+        <div id="reportChart"></div>
+      </article>
+
+      <div class="grid-2 grid-wide-left">
+        <article class="card">
+          <h3>Monthly breakdown</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th class="num">Income</th>
+                  <th class="num">Expenses</th>
+                  <th class="num">Net balance</th>
+                </tr>
+              </thead>
+              <tbody id="reportBody"></tbody>
+              <tfoot id="reportFoot"></tfoot>
+            </table>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Annual expense distribution</h3>
+          <div id="reportCategories"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 5) DATA (import / export) ===================== -->
+    <section id="view-data" class="view" data-view="data">
+      <div class="view-header">
+        <h2>Data</h2>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Storage</h3>
+          <p id="storageInfo" class="muted"></p>
+          <p class="muted">All changes are saved automatically in this browser (localStorage) and restored when you reopen the app.</p>
+        </article>
+        <article class="card">
+          <h3>Export</h3>
+          <p class="muted">Download all transactions and budgets as a JSON file.</p>
+          <button type="button" id="exportBtn" class="btn btn-primary">⬇ Export data (JSON)</button>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Import</h3>
+          <p class="muted">Choose a JSON file exported earlier. The file is checked first, and you must confirm before your current data is replaced.</p>
+          <input type="file" id="importFile" accept=".json,application/json">
+          <div id="importMessage" class="import-message hidden"></div>
+        </article>
+        <article class="card danger-zone">
+          <h3>Reset</h3>
+          <p class="muted">Reload the demo dataset (2025–2026) or remove everything.</p>
+          <div class="button-row">
+            <button type="button" id="sampleBtn" class="btn">Load sample data</button>
+            <button type="button" id="clearBtn" class="btn btn-danger">Delete all data</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    Student Budget Manager · HTML, CSS and vanilla JavaScript · data stays in your browser
+  </footer>
+
+  <!-- ===================== ADD / EDIT TRANSACTION DIALOG ===================== -->
+  <dialog id="txDialog" class="dialog">
+    <form id="txForm" novalidate>
+      <h3 id="txDialogTitle">Add transaction</h3>
+
+      <fieldset class="field">
+        <legend>Type</legend>
+        <div class="segmented">
+          <label class="seg-option income"><input type="radio" name="type" value="income"><span>▲ Income</span></label>
+          <label class="seg-option expense"><input type="radio" name="type" value="expense" checked><span>▼ Expense</span></label>
+        </div>
+        <p class="field-error" data-error-for="type"></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="txAmount">Amount (₺)</label>
+        <input type="number" id="txAmount" name="amount" step="0.01" min="0" inputmode="decimal" placeholder="0.00">
+        <p class="field-error" data-error-for="amount"></p>
+      </div>
+
+      <div class="field">
+        <label for="txCategory">Category</label>
+        <select id="txCategory" name="category"></select>
+        <p class="field-error" data-error-for="category"></p>
+      </div>
+
+      <div class="field">
+        <label for="txDate">Date</label>
+        <input type="date" id="txDate" name="date">
+        <p class="field-error" data-error-for="date"></p>
+      </div>
+
+      <div class="field">
+        <label for="txDescription">Description</label>
+        <input type="text" id="txDescription" name="description" maxlength="60" placeholder="e.g. Weekly groceries">
+        <p class="field-error" data-error-for="description"></p>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="txCancelBtn" class="btn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===================== GENERIC CONFIRMATION DIALOG ===================== -->
+  <dialog id="confirmDialog" class="dialog">
+    <h3 id="confirmTitle"></h3>
+    <p id="confirmMessage" class="dialog-text"></p>
+    <div class="dialog-actions">
+      <button type="button" id="confirmCancel" class="btn">Cancel</button>
+      <button type="button" id="confirmOk" class="btn btn-danger">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- small notifications -->
+  <div id="toastArea" class="toast-area" aria-live="polite"></div>
+
+  <!-- Scripts: the order matters (each file uses the ones above it) -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/sampleData.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/transactions.js"></script>
+  <script src="js/budget.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

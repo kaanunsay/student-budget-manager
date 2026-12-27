@@ -1,0 +1,1294 @@
+/* ============================================================
+   Student Budget Manager - style.css
+   Sections:
+     1. Variables and base          6. Tables
+     2. Header and navigation       7. Charts and progress bars
+     3. Page layout and cards       8. Dialogs and toasts
+     4. Buttons                     9. Utilities
+     5. Forms                      10. Responsive design (media queries)
+   ============================================================ */
+
+/* ---------- 1. Variables and base ---------- */
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --text: #1b2333;
+  --muted: #667085;
+  --border: #e2e6ee;
+  --grid: #e7e9ee;
+  --axis: #c2c6d0;
+
+  --primary: #2358c4;
+  --primary-dark: #1a459d;
+  --primary-soft: #e9f0fd;
+
+  --income: #0a8a2a;
+  --income-text: #0a6d22;
+  --income-soft: #e7f6ea;
+
+  --expense: #d93a3b;
+  --expense-text: #b82a2b;
+  --expense-soft: #fdeded;
+
+  --warn: #f2a600;
+  --warn-text: #8a5800;
+  --warn-soft: #fff6dc;
+
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 4px 14px rgba(16, 24, 40, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(35, 88, 196, 0.45);
+  outline-offset: 2px;
+}
+
+/* ---------- 2. Header and navigation ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #14214a, #1f3f8f);
+  color: #ffffff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  font-size: 1.8rem;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.brand p {
+  margin: 0;
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+.main-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.main-nav a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.main-nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.main-nav a.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* ---------- 3. Page layout and cards ---------- */
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+/* only the active page is shown */
+.view {
+  display: none;
+}
+
+.view.active {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeIn 0.25s ease;
+}
+
+.view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.view-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card-head h3 {
+  margin: 0;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.grid-wide-left {
+  grid-template-columns: 1.05fr 1fr;
+}
+
+.link {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.app-footer {
+  padding: 18px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* summary cards (income, expenses, balance ...) */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.stat-grid-5 {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--axis);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stat-card.income {
+  border-top-color: var(--income);
+}
+
+.stat-card.expense {
+  border-top-color: var(--expense);
+}
+
+.stat-card.neutral {
+  border-top-color: var(--primary);
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat-value {
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.stat-card.income .stat-value {
+  color: var(--income-text);
+}
+
+.stat-card.expense .stat-value {
+  color: var(--expense-text);
+}
+
+.stat-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* month and year pickers */
+.month-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.month-picker select {
+  min-width: 170px;
+  font-weight: 600;
+}
+
+.year-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  padding: 9px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover {
+  background: #f1f4fa;
+  border-color: #cfd5e2;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.btn-danger {
+  background: var(--expense);
+  border-color: var(--expense);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background: #bd2d2e;
+  border-color: #bd2d2e;
+}
+
+.btn-danger-outline {
+  color: var(--expense-text);
+  border-color: #f0c4c4;
+}
+
+.btn-danger-outline:hover {
+  background: var(--expense-soft);
+  border-color: var(--expense);
+}
+
+.btn-small {
+  padding: 5px 11px;
+  font-size: 0.85rem;
+}
+
+.btn-icon {
+  width: 38px;
+  padding: 7px 0;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- 5. Forms ---------- */
+input,
+select {
+  padding: 9px 11px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid #cfd5e2;
+  border-radius: 8px;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primary);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.field > label,
+.field > span,
+.field > legend {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0;
+}
+
+.field-error {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--expense-text);
+}
+
+.invalid {
+  border-color: var(--expense);
+  background: var(--expense-soft);
+}
+
+/* filter bar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.toolbar .field {
+  margin: 0;
+}
+
+.field.grow {
+  flex: 1;
+  min-width: 200px;
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.inline-form .field {
+  margin: 0;
+}
+
+.inline-form .btn {
+  margin-top: 25px;
+}
+
+/* income / expense switch in the form */
+.segmented {
+  display: flex;
+  gap: 8px;
+}
+
+.seg-option {
+  position: relative;
+  flex: 1;
+}
+
+.seg-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.seg-option span {
+  display: block;
+  padding: 10px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.seg-option.income input:checked + span {
+  color: var(--income-text);
+  background: var(--income-soft);
+  border-color: var(--income);
+}
+
+.seg-option.expense input:checked + span {
+  color: var(--expense-text);
+  background: var(--expense-soft);
+  border-color: var(--expense);
+}
+
+.seg-option input:focus-visible + span {
+  outline: 3px solid rgba(35, 88, 196, 0.45);
+  outline-offset: 2px;
+}
+
+/* ---------- 6. Tables ---------- */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.tx-table,
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tx-table th,
+.tx-table td,
+.data-table th,
+.data-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.tx-table th,
+.data-table th {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.tx-table tbody tr:hover,
+.data-table tbody tr:hover {
+  background: #f7f9fd;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tx-table th.num,
+.data-table th.num {
+  text-align: right;
+}
+
+.actions-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.actions-col .btn + .btn {
+  margin-left: 6px;
+}
+
+/* a coloured stripe at the left of each transaction row */
+.tx-row.income td:first-child {
+  box-shadow: inset 4px 0 0 var(--income);
+}
+
+.tx-row.expense td:first-child {
+  box-shadow: inset 4px 0 0 var(--expense);
+}
+
+.cell-description {
+  font-weight: 600;
+}
+
+.th-sort,
+.link-button {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.th-sort:hover {
+  color: var(--primary);
+}
+
+.link-button {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+
+.result-summary {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.amount {
+  font-weight: 700;
+}
+
+.amount.income {
+  color: var(--income-text);
+}
+
+.amount.expense,
+.negative {
+  color: var(--expense-text);
+}
+
+.badge,
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.badge.income,
+.status-badge.ok {
+  color: var(--income-text);
+  background: var(--income-soft);
+}
+
+.badge.expense,
+.status-badge.over {
+  color: var(--expense-text);
+  background: var(--expense-soft);
+}
+
+.status-badge.warn {
+  color: var(--warn-text);
+  background: var(--warn-soft);
+}
+
+.status-badge.none {
+  color: var(--muted);
+  background: #eef1f6;
+}
+
+.category-tag {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.selected-row {
+  background: var(--primary-soft);
+}
+
+.highlight-row {
+  background: var(--warn-soft);
+}
+
+.tag-highest {
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--warn-text);
+  background: #ffe9a8;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.data-table tfoot th,
+.data-table tfoot td {
+  font-size: 0.95rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text);
+  border-top: 2px solid var(--axis);
+  border-bottom: none;
+}
+
+.data-table tfoot .avg-row td {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.empty {
+  padding: 22px 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty p {
+  margin-bottom: 12px;
+}
+
+.center {
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* last transactions list on the dashboard */
+.recent-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.recent-list li:last-child {
+  border-bottom: none;
+}
+
+.recent-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.recent-info span {
+  font-size: 0.82rem;
+}
+
+/* ---------- 7. Charts and progress bars ---------- */
+
+/* progress bar */
+.progress {
+  height: 14px;
+  overflow: hidden;
+  background: #e8ecf4;
+  border-radius: 99px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.progress.ok .progress-fill {
+  background: var(--income);
+}
+
+.progress.warn .progress-fill {
+  background: var(--warn);
+}
+
+/* over budget: red with stripes (so it is not only a colour difference) */
+.progress.over .progress-fill {
+  background: repeating-linear-gradient(45deg, var(--expense) 0 8px, #ea6b6c 8px 16px);
+}
+
+.budget-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.budget-number span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.budget-number strong {
+  font-size: 1.15rem;
+}
+
+.budget-number.over strong {
+  color: var(--expense-text);
+}
+
+.budget-percent {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.alert {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  font-weight: 600;
+  border-left: 5px solid;
+  border-radius: 8px;
+}
+
+.alert-ok {
+  color: var(--income-text);
+  background: var(--income-soft);
+  border-color: var(--income);
+}
+
+.alert-warn {
+  color: var(--warn-text);
+  background: var(--warn-soft);
+  border-color: var(--warn);
+}
+
+.alert-over {
+  color: var(--expense-text);
+  background: var(--expense-soft);
+  border-color: var(--expense);
+  animation: pulse 1.8s ease-in-out 2;
+}
+
+.usage-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 130px;
+}
+
+.usage-cell .progress {
+  flex: 1;
+  height: 10px;
+}
+
+.usage-cell span {
+  width: 38px;
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+/* donut chart (conic-gradient is set from JavaScript) */
+.category-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.donut {
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.donut-hole {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 64%;
+  height: 64%;
+  text-align: center;
+  background: var(--surface);
+  border-radius: 50%;
+}
+
+.donut-caption {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.donut-hole strong {
+  font-size: 1rem;
+}
+
+.category-list {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-row {
+  display: grid;
+  grid-template-columns: 1fr auto 56px;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+}
+
+.category-name {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.category-amount {
+  font-variant-numeric: tabular-nums;
+}
+
+.category-percent {
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.category-bar {
+  height: 6px;
+  background: #eef1f6;
+  border-radius: 99px;
+}
+
+.category-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+/* bar chart: every bar is a <div>, its height is a percentage */
+.legend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 3px;
+}
+
+.swatch.income,
+.bar.income {
+  background: var(--income);
+}
+
+.swatch.expense,
+.bar.expense {
+  background: var(--expense);
+}
+
+.bar-chart {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  grid-template-rows: 220px auto;
+  column-gap: 8px;
+}
+
+.chart-y {
+  position: relative;
+}
+
+.chart-y-label {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.chart-plot {
+  position: relative;
+  border-bottom: 1px solid var(--axis);
+}
+
+.chart-grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--grid);
+}
+
+.chart-groups {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+}
+
+.chart-group {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  border-radius: 6px;
+}
+
+.chart-group:hover {
+  background: rgba(35, 88, 196, 0.08);
+}
+
+.bar {
+  width: min(18px, 40%);
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+  animation: grow 0.5s ease;
+}
+
+.chart-x {
+  display: flex;
+}
+
+.chart-x span {
+  flex: 1;
+  padding-top: 6px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ---------- 8. Dialogs and toasts ---------- */
+.dialog {
+  width: min(460px, calc(100% - 32px));
+  padding: 24px;
+  color: var(--text);
+  background: var(--surface);
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+}
+
+.dialog::backdrop {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.dialog[open] {
+  animation: pop 0.18s ease;
+}
+
+.dialog h3 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+}
+
+.dialog-text {
+  margin-bottom: 20px;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.toast-area {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  padding: 12px 18px;
+  color: #ffffff;
+  font-weight: 600;
+  background: #1b2333;
+  border-left: 5px solid var(--income);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+  animation: slideIn 0.25s ease;
+}
+
+.toast.error {
+  border-left-color: var(--expense);
+}
+
+.import-message {
+  margin-top: 12px;
+  padding: 12px 14px;
+  color: var(--expense-text);
+  background: var(--expense-soft);
+  border-radius: 8px;
+}
+
+.import-message ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+}
+
+.danger-zone {
+  border-color: #f0c4c4;
+}
+
+/* ---------- 9. Utilities ---------- */
+.hidden {
+  display: none;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 58, 59, 0); }
+  50% { box-shadow: 0 0 0 6px rgba(217, 58, 59, 0.2); }
+}
+
+/* ---------- 10. Responsive design ---------- */
+
+/* tablet: single column grids */
+@media (max-width: 900px) {
+  .grid-2,
+  .grid-wide-left {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* phone: menu moves to the bottom, tables become cards */
+@media (max-width: 760px) {
+  .app-header {
+    padding: 10px 16px;
+  }
+
+  .brand p {
+    display: none;
+  }
+
+  .main-nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    justify-content: space-around;
+    gap: 0;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    background: #14214a;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.25);
+  }
+
+  .main-nav a {
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 0.68rem;
+    text-align: center;
+  }
+
+  .nav-icon {
+    font-size: 1.25rem;
+  }
+
+  .container {
+    padding: 16px 12px 90px;
+  }
+
+  .toast-area {
+    right: 12px;
+    bottom: 80px;
+    left: 12px;
+  }
+
+  .month-picker select {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .month-picker {
+    width: 100%;
+  }
+
+  .budget-numbers {
+    grid-template-columns: 1fr;
+  }
+
+  .donut {
+    margin: 0 auto;
+  }
+
+  /* chart month names do not fit: show only the first letter */
+  .chart-x span {
+    font-size: 0;
+  }
+
+  .chart-x span::before {
+    content: attr(data-short);
+    font-size: 0.72rem;
+  }
+
+  /* each table row becomes a small card */
+  .tx-table thead {
+    display: none;
+  }
+
+  .tx-table,
+  .tx-table tbody,
+  .tx-table tr,
+  .tx-table td {
+    display: block;
+  }
+
+  .tx-table tr {
+    margin-bottom: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .tx-row.income {
+    border-left: 5px solid var(--income);
+  }
+
+  .tx-row.expense {
+    border-left: 5px solid var(--expense);
+  }
+
+  .tx-row.income td:first-child,
+  .tx-row.expense td:first-child {
+    box-shadow: none;
+  }
+
+  .tx-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    text-align: right;
+    border-bottom: none;
+  }
+
+  .tx-table td::before {
+    content: attr(data-label);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .tx-table td.actions-col {
+    justify-content: flex-end;
+    padding-top: 10px;
+  }
+
+  .tx-table td.actions-col::before {
+    content: none;
+  }
+
+  .toolbar .field {
+    flex: 1 1 140px;
+  }
+
+  .inline-form .btn {
+    margin-top: 0;
+  }
+}
